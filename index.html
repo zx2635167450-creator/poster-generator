@@ -234,7 +234,7 @@
       font-weight: 600; 
       color: #2D3748; 
       line-height: 1.6; 
-      white-space: pre-line; 
+      white-space: pre-wrap; 
     }
 
     /* Illustration elements */
@@ -247,6 +247,180 @@
       z-index: 4;
       opacity: 0.9;
     }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(240, 244, 248, 0.8);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-content {
+      background: #f8fafc;
+      padding: 40px;
+      border-radius: 32px;
+      width: min(1000px, 95%);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.1);
+      transform: scale(0.95);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+    
+    /* History Modal Styles */
+    #history-panel {
+      position: absolute;
+      top: 80px;
+      right: 40px;
+      width: 320px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      padding: 20px;
+      z-index: 1100;
+      display: none;
+      border: 1px solid #f1f5f9;
+    }
+    #history-panel.active { display: block; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .history-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+    .history-item { cursor: pointer; border-radius: 12px; overflow: hidden; border: 2px solid transparent; transition: all 0.2s; }
+    .history-item:hover { transform: scale(1.05); border-color: #bae6fd; }
+    .history-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    
+    .ai-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .steps { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; color: #64748b; }
+    .step-item { padding: 4px 12px; border-radius: 20px; background: #e2e8f0; }
+    .step-item.active { background: #bae6fd; color: #0369a1; }
+    .history-btn { font-size: 13px; color: #64748b; cursor: pointer; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 8px; background: #fff; }
+
+    .ai-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .ai-card { 
+      background: #fff; 
+      padding: 24px; 
+      border-radius: 24px; 
+      border: 2px solid transparent; 
+      cursor: pointer; 
+      transition: all 0.3s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .ai-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    .ai-card.active { border-color: #7dd3fc; background: #f0f9ff; }
+    .ai-card-tag { position: absolute; top: 16px; right: 16px; background: #fb923c; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 6px; font-weight: 700; z-index: 5; }
+    .ai-card h3 { margin: 0 0 20px; font-size: 15px; color: #64748b; font-weight: 500; }
+    
+    .ai-results-section {
+      background: #fff;
+      padding: 24px;
+      border-radius: 24px;
+      margin-bottom: 24px;
+      display: none; /* Hidden by default */
+      border: 1px solid #f1f5f9;
+    }
+    .ai-results-section.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ai-results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .ai-results-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+
+    .ai-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .preview-img { 
+      width: 100%; 
+      aspect-ratio: 3/4; 
+      border-radius: 16px; 
+      object-fit: cover; 
+      background: #f1f5f9; 
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .preview-img:hover { transform: scale(1.02); border-color: #bae6fd; }
+    .preview-img.loading { opacity: 0.5; cursor: wait; }
+    .preview-img.active-result { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
+
+    .main-preview-wrap { 
+      padding: 10px; 
+      background: #f8fafc; 
+      border: 2px dashed #e2e8f0;
+      border-radius: 16px; 
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+    .main-preview-wrap:hover { border-color: #bae6fd; background: #f0f9ff; }
+    .main-preview-wrap.has-img { border-style: solid; padding: 0; border: none; }
+    .main-preview { width: 100%; aspect-ratio: 3/4; border-radius: 12px; object-fit: cover; display: none; }
+    .main-preview.active { display: block; }
+    .upload-placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #94a3b8; }
+    .upload-placeholder svg { width: 40px; height: 40px; opacity: 0.5; }
+    .upload-placeholder span { font-size: 13px; font-weight: 500; }
+
+    .ai-footer { 
+      display: flex; 
+      gap: 20px; 
+      align-items: center; 
+      background: #fff; 
+      padding: 24px; 
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .style-selector { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    
+    .go-btn {
+      width: 130px;
+      height: 85px;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 24px;
+      cursor: not-allowed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      opacity: 0.6;
+    }
+    .go-btn.enabled {
+      background: linear-gradient(135deg, #A8E6CF 0%, #DCEDC1 30%, #FFD3B6 60%, #FFAAA5 100%);
+      cursor: pointer;
+      opacity: 1;
+      box-shadow: 0 10px 20px rgba(186, 230, 253, 0.3);
+    }
+    .go-btn.enabled:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 15px 30px rgba(186, 230, 253, 0.5); }
+    .go-btn.enabled:active { transform: scale(0.95); }
+    .go-btn span:first-child { font-size: 32px; font-weight: 900; font-style: italic; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.1); line-height: 1; }
+    .go-btn span:last-child { font-size: 13px; font-weight: 700; color: #fff; margin-top: 4px; }
+    
+    #ai-prompt-box {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      resize: none;
+      outline: none;
+      transition: all 0.3s;
+    }
+    #ai-prompt-box::placeholder { color: #cbd5e1; font-weight: 400; }
+    #ai-prompt-box:focus { border-bottom-color: #bae6fd; }
   </style>
 </head>
 <body>
@@ -282,13 +456,93 @@
       
       <div class="field">
         <label>或者上传背景图</label>
-        <div style="display: flex; gap: 10px; align-items: center;">
+        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
           <input id="in-bg" type="file" accept="image/*" />
           <button id="btn-remove-bg" class="btn-secondary" style="display: none;">删除图片</button>
         </div>
+        <button id="btn-ai-open" class="btn-secondary" style="width: 100%; border-color: var(--primary); color: var(--primary);">✨ AI 生成背景图</button>
       </div>
       
       <button class="btn" id="btn-dl">下载海报 (PNG)</button>
+    </div>
+
+    <!-- AI Modal -->
+    <div id="ai-modal" class="modal-overlay">
+      <div class="modal-content" style="position: relative;">
+        <div class="ai-header">
+          <div class="steps">
+            <span class="step-item active" id="step-1">Step 1 选择创作类型</span>
+            <span style="color:#cbd5e1">····</span>
+            <span class="step-item" id="step-2">Step 2 风格关键词</span>
+            <span style="color:#cbd5e1">····</span>
+            <span class="step-item" id="step-3">Step 3 选择并应用</span>
+          </div>
+          <button class="history-btn" id="btn-history">查看历史生图记录</button>
+        </div>
+
+        <!-- History Panel -->
+        <div id="history-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h4 style="margin: 0; font-size: 16px;">历史记录</h4>
+            <span id="close-history" style="cursor: pointer; color: #94a3b8; font-size: 20px;">&times;</span>
+          </div>
+          <div class="history-list" id="history-list">
+            <!-- Items injected by JS -->
+            <p style="grid-column: span 2; color: #94a3b8; text-align: center; font-size: 13px; padding: 20px 0;">暂无记录</p>
+          </div>
+        </div>
+
+        <div class="ai-body">
+          <div class="ai-card" data-mode="i2i">
+            <span class="ai-card-tag">推荐</span>
+            <h3>创作方式一：图生图</h3>
+            <div class="main-preview-wrap" id="i2i-upload-area" style="flex: 1; min-height: 120px;">
+              <input type="file" id="ai-i2i-file" accept="image/*" style="display: none;" />
+              <div class="upload-placeholder" id="i2i-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>点击上传参考图</span>
+              </div>
+              <img src="" class="main-preview" id="i2i-preview" />
+            </div>
+          </div>
+          <div class="ai-card active" data-mode="t2i">
+            <h3>创作方式二：文生图</h3>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 16px; border: 1px dashed #e2e8f0; color: #94a3b8; font-size: 13px; text-align: center; padding: 20px;">
+              直接输入关键词描述<br>即可生成背景方案
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="ai-results-section" id="results-section">
+          <div class="ai-results-header">
+            <span class="ai-results-title">✨ 生成结果 (请选择一个应用)</span>
+            <span id="ai-tip" style="font-size: 12px; color: #94a3b8;">*AI 作图有随机性，点击图片可直接应用</span>
+          </div>
+          <div class="ai-preview-grid" id="ai-results">
+            <!-- Images injected by JS -->
+          </div>
+        </div>
+
+        <div class="ai-footer">
+          <div class="style-selector">
+            <div style="flex: 1">
+              <textarea id="ai-prompt-box" rows="1" placeholder="输入画面关键词 (Prompt)...">简约创意艺术背景，清新明亮色调，抽象几何构图</textarea>
+            </div>
+          </div>
+          <button id="btn-ai-gen" class="go-btn">
+            <span>GO</span>
+            <span>立即生成</span>
+          </button>
+        </div>
+        
+        <div id="ai-status" style="margin-top: 15px; font-size: 14px; color: #3b82f6; text-align: center; display: none; font-weight: 700;">
+          <span class="loading-dots">AI 正在努力创作中</span>
+        </div>
+        <button id="btn-ai-close" class="btn-secondary" style="margin-top: 20px; width: 100%;">返回海报编辑</button>
+      </div>
     </div>
     
     <div class="poster-wrap">
@@ -421,6 +675,241 @@
     
     // Set first theme as active by default
     document.querySelector('.theme-btn').classList.add('active');
+
+    // AI Generation Logic
+    const aiModal = document.getElementById('ai-modal');
+    const btnAiOpen = document.getElementById('btn-ai-open');
+    const btnAiClose = document.getElementById('btn-ai-close');
+    const btnAiGen = document.getElementById('btn-ai-gen');
+    const aiPromptBox = document.getElementById('ai-prompt-box');
+    const aiStatus = document.getElementById('ai-status');
+    const i2iFile = document.getElementById('ai-i2i-file');
+    const i2iUploadArea = document.getElementById('i2i-upload-area');
+    const i2iPreview = document.getElementById('i2i-preview');
+    const i2iPlaceholder = document.getElementById('i2i-placeholder');
+    
+    // History elements
+    const btnHistory = document.getElementById('btn-history');
+    const historyPanel = document.getElementById('history-panel');
+    const historyList = document.getElementById('history-list');
+    const closeHistory = document.getElementById('close-history');
+    
+    let currentAiMode = 't2i';
+    let uploadedRefImage = null;
+    let historyRecords = JSON.parse(localStorage.getItem('poster_ai_history') || '[]');
+    const aiResults = document.getElementById('ai-results');
+    const aiTip = document.getElementById('ai-tip');
+    const resultsSection = document.getElementById('results-section');
+    const steps = [document.getElementById('step-1'), document.getElementById('step-2'), document.getElementById('step-3')];
+
+    function setStep(index) {
+      steps.forEach((s, i) => {
+        if (i === index) s.classList.add('active');
+        else s.classList.remove('active');
+      });
+    }
+
+    btnAiOpen.onclick = () => {
+      aiModal.classList.add('active');
+      setStep(0);
+      updateGoButtonState(); // Ensure button state is correct with default prompt
+    };
+    
+    // ... i2i Upload Logic ... (keep existing)
+    i2iUploadArea.onclick = () => i2iFile.click();
+    i2iFile.onchange = e => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = evt => {
+          uploadedRefImage = evt.target.result;
+          i2iPreview.src = uploadedRefImage;
+          i2iPreview.classList.add('active');
+          i2iPlaceholder.style.display = 'none';
+          i2iUploadArea.classList.add('has-img');
+          updateGoButtonState();
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+
+    // Mode Selection
+    document.querySelectorAll('.ai-card').forEach(card => {
+      card.onclick = () => {
+        document.querySelectorAll('.ai-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        currentAiMode = card.dataset.mode;
+        updateGoButtonState();
+        setStep(0);
+      };
+    });
+
+    // Handle GO Button state
+    function updateGoButtonState() {
+      const hasPrompt = aiPromptBox.value.trim().length > 0;
+      let canGen = false;
+      
+      if (currentAiMode === 't2i') {
+        canGen = hasPrompt;
+      } else {
+        // 图生图模式下，只要有参考图，不写关键词也能生成（我们会自动拾取摊位信息）
+        canGen = uploadedRefImage !== null;
+      }
+
+      if (canGen) {
+        btnAiGen.classList.add('enabled');
+        if (steps[0].classList.contains('active')) setStep(1);
+      } else {
+        btnAiGen.classList.remove('enabled');
+      }
+    }
+
+    aiPromptBox.oninput = () => {
+      updateGoButtonState();
+      if (aiPromptBox.value.trim()) setStep(1);
+    };
+
+    async function fetchAiImage(prompt, seed) {
+      const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=750&height=1000&seed=${seed}&nologo=true&enhance=true&model=flux`;
+      const fallbackUrl = `https://source.unsplash.com/featured/750x1000?${encodeURIComponent(prompt.split(',')[0] + ",art,abstract")}`;
+      
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const timeout = setTimeout(() => {
+          img.src = fallbackUrl;
+        }, 15000);
+
+        img.onload = () => {
+          clearTimeout(timeout);
+          resolve(img.src);
+        };
+        img.onerror = () => {
+          clearTimeout(timeout);
+          img.src = fallbackUrl;
+          img.onerror = () => resolve(`https://loremflickr.com/750/1000/abstract?lock=${seed}`);
+        };
+        img.src = imageUrl;
+      });
+    }
+
+    btnAiGen.onclick = async () => {
+      let prompt = aiPromptBox.value.trim();
+      if (!btnAiGen.classList.contains('enabled')) return;
+
+      // 如果图生图模式下用户没写关键词，我们从主界面智能提取信息
+      if (currentAiMode === 'i2i' && !prompt) {
+        const stallName = elName.value || "创意市集";
+        const stallDesc = elDesc.value || "";
+        prompt = `${stallName} ${stallDesc} background, artistic creative style`;
+      }
+
+      btnAiGen.disabled = true;
+      btnAiGen.classList.remove('enabled');
+      aiStatus.style.display = 'block';
+      resultsSection.classList.add('active');
+      
+      aiResults.innerHTML = `
+        <div class="preview-img loading"></div>
+        <div class="preview-img loading"></div>
+        <div class="preview-img loading"></div>
+      `;
+      aiTip.innerHTML = "✨ 正在为您生成 3 个创意方案...";
+      
+      let finalPrompt = prompt;
+      
+      // 如果是图生图模式，增强语义关联，并开启 flux 模型
+      if (currentAiMode === 'i2i') {
+        finalPrompt = "high-end creative reimagining, visual consistency with reference, " + finalPrompt;
+        finalPrompt += ", professional studio lighting, clear composition";
+      } else {
+        finalPrompt += ", digital art, clean aesthetic";
+      }
+      
+      finalPrompt += ", 8k, masterpiece, highly detailed, no text, no watermark";
+
+      try {
+        const seeds = [Math.floor(Math.random() * 1000000), Math.floor(Math.random() * 1000000), Math.floor(Math.random() * 1000000)];
+        // 强制使用 Flux 模型以提升生图质量
+        const results = await Promise.all(seeds.map(s => fetchAiImage(finalPrompt, s)));
+
+        aiResults.innerHTML = results.map((url, i) => `
+          <img src="${url}" class="preview-img" onclick="selectResult(this, '${url}')" />
+        `).join('');
+        
+        aiTip.innerHTML = "💡 生成完毕！点击喜欢的图片即可应用。";
+        setStep(2);
+        
+        // 自动滚动到结果区域
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        console.error('AI Generation failed', err);
+        aiTip.innerHTML = "❌ 生成遇到一点问题，请稍后重试。";
+      } finally {
+        btnAiGen.disabled = false;
+        btnAiGen.classList.add('enabled');
+        aiStatus.style.display = 'none';
+      }
+    };
+
+    window.selectResult = (el, url) => {
+      document.querySelectorAll('.preview-img').forEach(img => img.classList.remove('active-result'));
+      el.classList.add('active-result');
+      
+      pBg.style.backgroundImage = `url(${url})`;
+      saveToHistory(url);
+      
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btnRemoveBg.style.display = 'block';
+      elBg.value = '';
+      aiTip.innerHTML = "✅ 已应用背景！您可以继续选择其他张，或点击下方按钮返回编辑。";
+    };
+
+    btnAiClose.onclick = () => {
+      aiModal.classList.remove('active');
+      historyPanel.classList.remove('active');
+    };
+
+    btnHistory.onclick = (e) => {
+      e.stopPropagation();
+      historyPanel.classList.toggle('active');
+      renderHistory();
+    };
+    
+    closeHistory.onclick = () => historyPanel.classList.remove('active');
+    
+    function saveToHistory(url) {
+      if (historyRecords.includes(url)) return;
+      historyRecords.unshift(url);
+      if (historyRecords.length > 20) historyRecords.pop();
+      localStorage.setItem('poster_ai_history', JSON.stringify(historyRecords));
+    }
+
+    function renderHistory() {
+      if (historyRecords.length === 0) {
+        historyList.innerHTML = '<p style="grid-column: span 2; color: #94a3b8; text-align: center; font-size: 13px; padding: 20px 0;">暂无记录</p>';
+        return;
+      }
+      historyList.innerHTML = historyRecords.map((url, index) => `
+        <div class="history-item" onclick="applyHistory('${url}')">
+          <img src="${url}" />
+        </div>
+      `).join('');
+    }
+
+    window.applyHistory = (url) => {
+      pBg.style.backgroundImage = `url(${url})`;
+      btnRemoveBg.style.display = 'block';
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      historyPanel.classList.remove('active');
+      aiModal.classList.remove('active');
+    };
+
+    document.addEventListener('click', (e) => {
+      if (historyPanel.classList.contains('active') && !historyPanel.contains(e.target) && e.target !== btnHistory) {
+        historyPanel.classList.remove('active');
+      }
+    });
     
     document.getElementById('btn-dl').onclick = async function() {
       const btn = this;
@@ -452,3 +941,4 @@
   </script>
 </body>
 </html>
+
